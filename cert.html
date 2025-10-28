@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certifications | Mrunal's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="header"></div>
+  <main class="certs-container">
+    <h1 class="certs-title">Certifications</h1>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <img class="cert-img" src="nptel-dsa-java.jpg" alt="DSA Using Java Certificate" 
+             data-modal-img="nptel-dsa-java.jpg" />
+        <div class="cert-title">DSA Using Java</div>
+        <div class="cert-org">NPTEL</div>
+        <div class="cert-desc">Algorithmic problem solving and data structures using Java.</div>
+      </div>
+
+      <div class="cert-card">
+        <img class="cert-img" src="udemy-c-programming.jpg" alt="C Programming Certificate" 
+             data-modal-img="udemy-c-programming.jpg" />
+        <div class="cert-title">C Programming</div>
+        <div class="cert-org">Udemy</div>
+        <div class="cert-desc">C Programming from Scratch to Master.</div>
+      </div>
+
+      <div class="cert-card">
+        <img class="cert-img" src="udemy-aws.jpg" alt="AWS Certified Certificate" 
+             data-modal-img="udemy-aws.jpg" />
+        <div class="cert-title">AWS Certified</div>
+        <div class="cert-org">Udemy</div>
+        <div class="cert-desc">Ultimate AWS Certified Cloud Practitioner CLF-C02.</div>  
+      </div>
+
+      <div class="cert-card">
+        <img class="cert-img" src="udemy-salesforce.jpg" alt="Salesforce Certificate" 
+             data-modal-img="udemy-salesforce.jpg" />
+        <div class="cert-title">Salesforce Development</div>
+        <div class="cert-org">Udemy</div>
+        <div class="cert-desc">The Complete Salesforce Development Course.</div>
+      </div>
+      
+      <div class="cert-card">
+        <img class="cert-img" src="udemy-gamemaker.jpg" alt="GameMaker Studio Certificate"
+             data-modal-img="udemy-gamemaker.jpg" />
+        <div class="cert-title">How To Make Games with GameMaker Studio 2</div>
+        <div class="cert-org">Udemy</div>
+        <div class="cert-desc">Using GameMaker Studio 2 and GML.</div>
+      </div>
+
+      <div class="cert-card">
+        <img class="cert-img" src="accenture-data-viz.jpg" alt="Accenture Data Analytics Certificate" 
+             data-modal-img="accenture-data-viz.jpg" />
+        <div class="cert-title">Data Analytics and Visualization Job Simulation</div>
+        <div class="cert-org">Accenture</div>
+        <div class="cert-desc">Forage - Accenture Program</div>
+      </div>
+    </div>
+
+    <div id="certModal" class="modal">
+      <div class="modal-content">
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+        <img id="modalCertImg" src="" alt="Certificate Enlarged" class="modal-cert-img"/>
+      </div>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script>
+    fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d; document.getElementById('nav-cert').classList.add('active');});
+    fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer').innerHTML=d;});
+
+    // Modal popup logic for certificate images
+    const modal = document.getElementById("certModal");
+    const modalImg = document.getElementById("modalCertImg");
+    document.querySelectorAll('.cert-img').forEach(img => {
+      img.addEventListener('click', function() {
+        modal.style.display = 'flex';
+        modalImg.src = this.getAttribute('data-modal-img');
+        modalImg.alt = this.alt;
+      });
+    });
+    function closeModal() { modal.style.display = 'none'; }
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

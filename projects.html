@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects | Mrunal's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="header"></div>
+  <main class="projects-container">
+    <h1 class="projects-title">Projects</h1>
+    <div class="projects-row">
+      <div class="project-card">
+        <span class="project-title">Career-Mentor</span>
+        <div class="project-detail">
+          Currently developing an app using React to assist students in making informed career decisions.<br>
+          Features: AI-powered career insights, real-time reviews from professionals, integrated chatbot for guidance, and career planning tools.<br>
+          <span class="project-tech">Technologies:</span> React.js, Firebase, HTML, CSS
+        </div>
+        <a class="view-project" href="#">View Project</a>
+      </div>
+      <div class="project-card">
+        <span class="project-title">Hotel Menu Card</span>
+        <div class="project-detail">
+          Designed an Android app that digitizes hotel menu cards, categorizes items, and provides detailed descriptions to enhance customer engagement and order placement speed (up 40% during peak hours).<br>
+          <span class="project-tech">Technologies:</span> Android, Java, Firebase
+        </div>
+        <a class="view-project" href="#">View Project</a>
+      </div>
+    </div>
+
+    <div class="projects-row">
+      <div class="project-card">
+        <span class="project-title">MobileCare Plus</span>
+        <div class="project-detail">
+          Developed a web app for managing mobile repair services using PHP and MySQL, with task tracking and business efficiency features, and strong security.<br>
+          <span class="project-tech">Technologies:</span> PHP, HTML, CSS, JS, Database
+        </div>
+        <a class="view-project" href="#">View Project</a>
+      </div>
+      <div class="project-card">
+        <span class="project-title">Video Data Mining</span>
+        <div class="project-detail">
+          Created an application that allows users to upload, watch, and search categorized video content, similar to YouTube.<br>
+          <span class="project-tech">Technologies:</span> PHP, HTML, CSS, JS, Database
+        </div>
+        <a class="view-project" href="#">View Project</a>
+      </div>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script>
+    fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d; document.getElementById('nav-projects').classList.add('active');});
+    fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer').innerHTML=d;});
+  </script>
+</body>
+</html>

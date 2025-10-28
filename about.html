@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About | Mrunal's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" /> 
+</head>
+<body>
+  <div id="header"></div>
+  <main class="about-container">
+    <h1 class="about-title">About Me</h1>
+    <section class="main-bio-card">
+        Hello! I'm Mrunal Fattepurkar, a passionate <b>Web Developer & Designer</b> eager to create beautiful, functional, and user-centric web experiences. I am skilled in HTML, CSS, JavaScript, PHP, and modern frameworks.
+    </section>
+
+    <section class="about-grid">  
+      <div class="about-card">
+        <h2>Objective</h2>
+        <p>To secure a position in a collaborative and technology-driven environment, contributing my passion for problem-solving while continuously advancing my technical expertise in web technologies.</p>
+      </div>  
+      <div class="about-card">
+        <h2>Education</h2>
+        <p><b>Degree:</b> B.Tech in Computer Science and Engineering</p>
+        <p><b>College:</b> SVERI's College Of Engineering, Pandharpur</p>
+        <p><b>Year of Graduation:</b> 2025</p>
+      </div>
+      <div class="about-card">
+        <h2>Technical Skills</h2>
+        <p><b>Programming Languages:</b> JAVA (Basics)</p>
+        <p><b>Web Tools:</b> HTML5, CSS3, JS, PHP, Bootstrap</p>
+        <p><b>Databases:</b> SQL, Firebase</p>
+      </div>
+      <div class="about-card">
+        <h2>Soft Skills</h2>
+        <p>Time Management</p>
+        <p>Problem Solving</p>
+        <p>Decision Making</p>
+        <p>Leadership</p>
+      </div>
+      <div class="about-card">
+        <h2>Hobbies & Interests</h2>
+        <p>
+          Passion for coding and problem-solving,<br>
+          Exploring AI and machine learning applications
+        </p>
+      </div>
+      <div class="about-card">
+        <h2>Social Links</h2>
+        <p><b>Email:</b> <a href="mailto:mrunalfattepurkar2003@gmail.com">mrunalfattepurkar2003@gmail.com</a></p>
+        <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/mmf2213/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mmf2213</a></p>
+        <p><b>GitHub:</b> <a href="https://github.com/mmf2213" target="_blank" rel="noopener noreferrer">github.com/mmf2213</a></p>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script>
+    fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d; document.getElementById('nav-about').classList.add('active');});
+    fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer').innerHTML=d;});
+  </script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+/* 1. Global Variables (Consolidated) */
+/* 1. Global Variables (Consolidated) */
+:root {
+  --primary-color: #ff5eae;
+  --secondary-color: #59d6ff;
+  --accent-color: #6f42c1;
+  --text-color: #222;
+  --text-light: #555;
+  --white: #fff;
+  
+  /* --- ADD THIS NEW VARIABLE --- */
+  --white-transparent: rgba(255, 255, 255, 0.85); /* White with 85% opacity */
+  
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Global Resets and Body with Background Image */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  color: var(--text-color);
+  
+  /* Background Image styles */
+  background-image: url('bg7.png'); 
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center center;
+  /* Removed: background-color: rgba(255, 255, 255, 0.05); */ /* Removed background tint */
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  word-break: break-word;
+}
+a:hover { color: var(--secondary-color); }
+
+/* --- HEADER (from header.html) --- */
+nav {
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  z-index: 100;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  letter-spacing: 2px;
+  user-select: none;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+nav ul li a {
+  font-weight: 600;
+  position: relative;
+  /* CHANGE THIS LINE: */
+  color: var(--white); /* Changed from var(--text-color) to make it visible */
+  text-decoration: none;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+/* Your hover color remains good, turning it pink on mouse-over: */
+nav ul li a.active,
+nav ul li a:hover {
+  color: var(--primary-color); 
+}
+nav ul li a.active::after,
+nav ul li a:hover::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--primary-color);
+  bottom: 0;
+  left: 0;
+  border-radius: 2px;
+}
+@media (max-width: 600px) {
+  nav { padding: 0.7rem 1.5rem; }
+  nav ul { gap: 1.2rem; }
+  .logo { font-size: 1.3rem; }
+}
+
+
+/* --- FOOTER (from footer.html) --- */
+/* --- FOOTER (from footer.html) --- */
+footer {
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  position: static;
+  padding: 1.1rem 3rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 0.94rem;
+  /* CHANGE THIS LINE: */
+  color: var(--white); /* Changed from var(--text-light) to make it visible */
+  text-align: center;
+  user-select: none;
+}
+@media (max-width: 600px) {
+  footer {
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+  }
+}
+footer a {
+  color: var(--text-light); 
+  text-decoration: underline;
+}
+
+/* --- INDEX.HTML Styles (Home Page) --- */
+main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 1.2rem auto 3rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  animation: fadeInSlideUp 1s ease forwards;
+  flex-wrap: wrap;
+}
+.profile-img {
+  flex-shrink: 0;
+  width: 300px;
+  max-width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+.intro {
+  /* Changed background to opaque white for better contrast, removed opacity */
+  background: var(--white-transparent);
+  border-radius: 16px;
+  padding: 2.5rem 3.5rem;
+  box-shadow: 0 10px 30px rgba(111, 66, 193, 0.1);
+  max-width: 600px;
+  animation: fadeIn 1.3s ease forwards;
+  flex: 1;
+}
+.intro h1 {
+  font-size: 3rem;
+  margin: 0 0 0.4rem;
+  color: var(--accent-color);
+}
+.intro h2 {
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+}
+.intro p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+.btn-discover {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(255, 94, 174, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-discover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 94, 174, 0.3);
+}
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  main { margin: 1.2rem auto 2.5rem auto; padding: 0 1.2rem; }
+  .intro { padding: 2rem 2.5rem; }
+  .intro h1 { font-size: 2.7rem; }
+  .intro h2 { font-size: 1.4rem; }
+}
+@media (max-width: 768px) {
+  main { flex-direction: column; text-align: center; padding: 2rem 2rem; gap: 2rem; }
+  .intro { padding: 2rem 2rem; text-align: center;}
+  .intro h1 { font-size: 2.4rem; }
+  .intro h2 { font-size: 1.2rem; }
+  .profile-img { width: 220px; }
+}
+@media (max-width: 480px) {
+  main { padding: 1.5rem 1rem; gap: 1.5rem; }
+  .btn-discover { padding: 12px 28px; font-size: 1rem;}
+}
+
+/* --- ABOUT.HTML Styles (About Page) --- */
+.about-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 2.5rem auto;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.about-title {
+  text-align: center;
+  color: var(--accent-color);
+  font-size: 2.2rem;
+  margin: 1.2rem 0 0.3rem 0;
+  font-weight: 700;
+}
+
+/* --- New Main Bio Card Style --- */
+.main-bio-card {
+  /* Reduced width: This makes the card more compact and focuses the text */
+  width: 100%;
+  max-width: 780px; /* Changed from 900px to 780px */
+  background: var(--white-transparent);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px var(--shadow-color);
+  /* Reduced horizontal padding: Less white space on the sides */
+  padding: 2.5rem 2rem; 
+  line-height: 1.6;
+  text-align: left; /* <-- Ensure text is left-aligned for better reading flow */
+}
+.main-bio-card .bio-intro {
+  font-size: 1.15rem;
+  color: var(--text-color);
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1.2rem;
+}
+@media (max-width: 600px) {
+    .main-bio-card {
+        padding: 1.5rem 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .main-bio-card .bio-intro {
+        font-size: 1.05rem;
+    }
+}
+
+.about-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.2rem;
+  align-items: stretch;
+  margin-top: 0;
+}
+.about-card {
+  /* Changed background to opaque white for better contrast, removed opacity */
+  background: var(--white-transparent);
+  border-radius: 17px;
+  box-shadow: 0 3px 14px var(--shadow-color);
+  padding: 1.2rem 1.4rem 1.1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 180px;
+  justify-content: flex-start;
+}
+.about-card h2 {
+  color: var(--primary-color);
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border-bottom: 1.5px solid var(--secondary-color);
+  padding-bottom: 0.2rem;
+  display: inline-block;
+}
+.about-card b, .about-card strong {
+  color: var(--accent-color);
+}
+.about-card p {
+  margin: 0.38rem 0;
+  color: var(--text-light);
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .about-container { max-width: 96vw;}
+  .about-title { font-size: 1.8rem; }
+  .about-card { min-height: auto; }
+}
+@media (max-width: 450px) {
+  .about-card { padding: 1rem 1.2rem 1rem 1.2rem; }
+}
+
+/* --- CERT.HTML Styles (Certifications Page) --- */
+.certs-container {
+  max-width: 1100px;
+  margin: 0 auto 2.5rem auto;
+  padding: 0 1.2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.certs-title {
+  text-align: center;
+  color: var(--accent-color);
+  font-size: 2.2rem;
+  margin: 1.2rem 0 1.6rem 0;
+  font-weight: 700;
+}
+.certs-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.cert-card {
+  /* Changed background to opaque white for better contrast, removed opacity */
+  background: var(--white-transparent);
+  border-radius: 17px;
+  box-shadow: 0 2px 14px var(--shadow-color);
+  padding: 1.1rem 0.8rem 1rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 280px;
+  justify-content: flex-start;
+  border: 1.5px solid rgba(111,66,193,0.08);
+  /* backdrop-filter: blur(3.5px); */ /* Removed blur as background is now opaque */
+  position: relative;
+}
+.cert-img {
+  width: 100%;
+  max-width: 240px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 1px 6px rgba(111,66,193,0.08);
+  cursor: pointer;
+  border: 1.5px solid #eee;
+  transition: transform 0.14s;
+}
+.cert-img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 2px 12px rgba(111,66,193,0.15);
+}
+.cert-title {
+  color: var(--primary-color);
+  font-size: 1.11rem;
+  font-weight: 700;
+  margin-bottom: 0.22em;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.cert-org {
+  color: var(--accent-color);
+  font-weight: 500;
+  font-size: 1.03rem;
+  margin-bottom: 0.12em;
+  text-align: center;
+}
+.cert-desc {
+  color: var(--text-light);
+  font-size: 1.01rem;
+  text-align: center;
+  margin-bottom: 0.2em;
+}
+.view-cert {
+  margin-top: 0.55em;
+  align-self: center;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: var(--white);
+  padding: 0.42em 1.18em;
+  border-radius: 22px;
+  border: none;
+  font-size: 0.99rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(255,94,174,0.10);
+  transition: background 0.19s, transform 0.12s;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+}
+.view-cert:hover {
+  background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+  transform: scale(1.045);
+}
+/* Modal Lightbox for certificate image popup */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1001;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInModal 0.25s;
+}
+.modal-content {
+  background: #f9f9f9;
+  border-radius: 9px;
+  position: relative;
+  box-shadow: 0 4px 36px rgba(60,0,90,.22);
+  padding: 1.3rem;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-cert-img {
+  max-width: 100%;
+  max-height: 80vh;
+  display: block;
+  border-radius: 8px;
+}
+.close-modal {
+  color: #aaa;
+  font-size: 2.2rem;
+  font-weight: bold;
+  position: absolute;
+  top: 0.1rem;
+  right: 0.6rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.2s;
+}
+.close-modal:hover,
+.close-modal:focus {
+  color: var(--primary-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1050px) { .certs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { .certs-grid { grid-template-columns: 1fr; gap: 1.2rem;} .cert-card { min-height: auto;} }
+
+
+/* --- PROJECTS.HTML Styles (Projects Page) --- */
+.projects-container {
+  max-width: 1100px;
+  margin: 0 auto 2.2rem auto;
+  padding: 0 1.2rem;
+  flex: 1;
+}
+.projects-title {
+  text-align: center;
+  color: var(--accent-color);
+  font-size: 2.2rem;
+  margin: 1.2rem 0 1.8rem 0;
+  font-weight: 700;
+}
+.projects-row {
+  width: 100%;
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.project-card {
+  flex: 1 1 335px;
+  max-width: 480px;
+  /* Changed background to opaque white for better contrast, removed opacity */
+  background: var(--white-transparent);
+  border-radius: 17px;
+  box-shadow: 0 3px 16px var(--shadow-color);
+  padding: 1.7rem 1.6rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 0;
+  justify-content: flex-start;
+  border: 1.5px solid rgba(111, 66, 193, 0.09);
+}
+.project-title {
+  color: var(--primary-color);
+  font-size: 1.16rem;
+  font-weight: 700;
+  margin-bottom: 0.55em;
+  letter-spacing: 0.2px;
+  border-bottom: 1.5px solid var(--secondary-color);
+  padding-bottom: 0.22rem;
+  text-align: center;
+  display: block;
+  width: 100%;
+}
+.project-detail {
+  color: var(--text-light);
+  font-size: 1.06rem;
+  line-height: 1.7;
+  margin: 0.45em 0 0.5em 0;
+}
+.project-tech {
+  color: var(--accent-color);
+  font-weight: 500;
+  margin: 0.3em 0 0.1em 0;
+}
+.view-project {
+  margin-top: 1.2em;
+  align-self: center;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: var(--white);
+  padding: 0.6em 1.45em;
+  border-radius: 22px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255,94,174,0.15);
+  transition: background 0.2s, transform 0.12s;
+  text-align: center;
+  text-decoration: none;
+}
+.view-project:hover {
+  background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+  transform: scale(1.045);
+}
+@media (max-width: 1150px) {
+  .projects-row { gap: 1.2rem; }
+  .project-card { flex-basis: 400px; }
+}
+@media (max-width: 900px) {
+  .projects-row { flex-direction: column; align-items: center; }
+  .project-card { flex-basis: auto; max-width: 90vw; }
+}
+
+
+/* --- RESUME.HTML Styles (Resume Page) --- */
+.resume-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 2.5rem auto;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 80vh;
+}
+.resume-title {
+  text-align: center;
+  color: var(--accent-color);
+  font-size: 2.2rem;
+  margin: 1.2rem 0 1.2rem 0;
+  font-weight: 700;
+}
+.pdf-card {
+  /* Changed background to opaque white for better contrast, removed opacity */
+  background: var(--white-transparent);
+  max-width: 900px;
+  border-radius: 18px;
+  box-shadow: 0 3px 18px var(--shadow-color);
+  padding: 2.2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+.pdf-viewer {
+  width: 100%;
+  height: 680px;
+  border: none;
+  border-radius: 9px;
+  box-shadow: 0 1px 5px rgba(34,34,34,0.11);
+  background: var(--white-transparent);
+}
+.download-btn {
+  margin-top: 1.5em;
+  align-self: center;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: var(--white);
+  padding: 0.8em 1.8em;
+  border-radius: 28px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255,94,174,0.10);
+  transition: background 0.2s, transform 0.12s;
+  text-align: center;
+  text-decoration: none;
+}
+.download-btn:hover {
+  background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+  transform: scale(1.048);
+}
+@media (max-width: 900px) {
+  .resume-container { max-width: 98vw; }
+  .pdf-card { padding: 1.1rem 0.4rem; }
+  .resume-title { font-size: 1.8rem; }
+  .pdf-viewer { height: 400px; }
+}
+@media (max-width: 600px) {
+  .pdf-card { padding: 0.5rem 0.1rem; }
+  .resume-title { font-size: 1.4rem; }
+  .pdf-viewer { height: 260px; }
+}
+
+/* --- CONTACT.HTML Styles (Contact Page) --- */
+.contact-container {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 78vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* Reduced floating animation for a subtle effect */
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.contact-card {
+  /* KEY CHANGE 1: Card is more compact, not "very big" */
+  background: var(--white-transparent);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(70,36,110,0.18); 
+  /* Reduced horizontal padding, maintained vertical padding */
+  padding: 2.5rem 2rem; 
+  width: 90%;
+  max-width: 500px; /* <--- KEY FIX: Smaller overall card width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: floatUpDown 5s ease-in-out infinite alternate; 
+  border: 1px solid #eee; 
+}
+.contact-card form {
+    /* KEY CHANGE 2: Form takes the full available space inside the smaller card */
+    width: 100%; 
+    max-width: 100%; /* ENSURES the inputs are NOT constrained internally */
+    margin: 0 auto;
+}
+
+.contact-title {
+  color: var(--accent-color);
+  font-size: 2.2rem; 
+  font-weight: 700;
+  margin-bottom: 2rem; 
+  text-align: center;
+}
+
+/* Spacing between form groups */
+.contact-card > form > div {
+    margin-bottom: 1.2rem; /* Slightly reduced spacing */
+}
+
+.form-label {
+  font-size: 0.95rem; 
+  font-weight: 600;
+  color: var(--text-color); 
+  margin-bottom: 0.4rem; 
+  display: block; 
+  text-align: left; 
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Input Field Styling */
+.form-input, .form-textarea {
+  /* Inputs remain 100% width of the form element */
+  width: 100%;
+  border: 1px solid #ddd;
+  background: var(--white-transparent); 
+  border-radius: 30px; 
+  padding: 0.9em 1.4em; /* Maintained good height */
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical; 
+  line-height: 1.2;
+}
+.form-textarea {
+    border-radius: 12px; 
+    min-height: 100px; /* Slightly reduced min height */
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--primary-color); 
+  box-shadow: 0 0 0 4px rgba(255, 94, 174, 0.2); 
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem; 
+}
+.contact-btn {
+  flex: 1;
+  padding: 0.9em 1em; 
+  border-radius: 30px; 
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  letter-spacing: 1px;
+}
+.contact-btn.reset {
+  background: #e9e9e9; 
+  color: var(--text-color);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.contact-btn.reset:hover {
+  background: #d8d8d8;
+  transform: translateY(-1px);
+}
+.contact-btn.submit {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: var(--white);
+  box-shadow: 0 5px 15px rgba(255,94,174,0.4); 
+}
+.contact-btn.submit:hover {
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 20px rgba(255,94,174,0.5);
+}
+
+@media (max-width: 650px) {
+  .contact-card { 
+    padding: 2rem 1.5rem; 
+    max-width: 95vw; 
+    animation: none;
+  }
+  .contact-title { font-size: 2rem; margin-bottom: 1.5rem;}
+  .contact-buttons { flex-direction: column; gap: 0.8rem; margin-top: 1.5rem;}
+  .contact-btn { padding: 0.8em 1em; }
+}

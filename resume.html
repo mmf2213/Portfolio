@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume | Mrunal's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="header"></div>
+  <main class="resume-container">
+    <h1 class="resume-title">Resume</h1>
+    <div class="pdf-card">
+      <iframe class="pdf-viewer" src="resume.pdf#toolbar=0&navpanes=0" title="Resume PDF Viewer"></iframe>
+      <a href="resume.pdf" download class="download-btn">Download Resume (PDF)</a>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <script>
+    fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d; document.getElementById('nav-resume').classList.add('active');});
+    fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer').innerHTML=d;});
+  </script>
+</body>
+</html>

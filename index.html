@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mrunal Fattepurkar | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <main role="main">
+    <img src="profile.jpg" alt="Profile Photo of Mrunal Fattepurkar" class="profile-img" />
+    <section class="intro">
+      <h1>Mrunal Fattepurkar</h1>
+      <h2>Web Developer &amp; Designer</h2>
+      <p>
+        Passionate about creating beautiful, functional web experiences. Skilled in HTML, CSS, JavaScript, and modern frameworks.<br>
+        Let's build something amazing together!
+      </p>
+      <a href="contact.html" class="btn-discover" role="button">Contact Now</a>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    // Load header and footer (assuming these are fragment loading patterns)
+    fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header').innerHTML=d; document.getElementById('nav-home').classList.add('active');});
+    fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer').innerHTML=d;});
+  </script>
+</body>
+</html>
